@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deformulação - Reengenharia Heurística</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove("active"));
+        slides[index].classList.add("active");
+        updateCounter();
+    }
+
+    function nextSlide() {
+        if (currentSlide < slides.length - 1) {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+    }
+
+    function updateCounter() {
+        const counter = document.getElementById("slideNumber");
+        if (counter) {
+            counter.innerText = `Slide ${currentSlide + 1} de ${slides.length}`;
+        }
+    }
+
+    // Deixa as funções visíveis para os botões
+    window.nextSlide = nextSlide;
+    window.prevSlide = prevSlide;
+
+    // Teclado
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") nextSlide();
+        if (e.key === "ArrowLeft") prevSlide();
+    });
+
+    updateCounter();
+});
+</script>
+  <div class="navigation">
+    <button onclick="prevSlide()">◀ Anterior</button>
+    <span id="slideNumber"></span>
+    <button onclick="nextSlide()">Próximo ▶</button>
+</div>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Título -->
+        <section class="slide active" id="slide1">
+            <h1>Deformulação</h1>
+            <h2>Reengenharia Heurística de Formulações</h2>
+            <div class="subtitle">
+                <p>Desvendando a composição de produtos complexos</p>
+                <p class="small-text">Da análise química à reconstrução inteligente</p>
+            </div>
+            <div class="icons">
+                <span>🔬</span>
+                <span>🧩</span>
+                <span>🎯</span>
+            </div>
+        </section>
+
+        <!-- Slide 2: O que é Deformulação -->
+        <section class="slide" id="slide2">
+            <h2>O que é Deformulação?</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p class="intro-text"><strong>Deformulação</strong> é o processo de <strong>identificar e quantificar</strong> todos os componentes de uma formulação complexa através de engenharia reversa analítica.</p>
+                    
+                    <div class="example-box">
+                        <h3>🧪 Analogia Simples:</h3>
+                        <p>Imagine que você recebe um bolo delicioso e quer descobrir a receita exata:</p>
+                        <ul>
+                            <li>🔍 <strong>Análise:</strong> Identificar ingredientes (farinha, açúcar, ovos...)</li>
+                            <li>⚖️ <strong>Quantificação:</strong> Determinar quanto de cada (200g farinha, 150g açúcar...)</li>
+                            <li>🧩 <strong>Reconstrução:</strong> Reproduzir a receita original</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h4>🎯 Objetivo da Deformulação:</h4>
+                        <p>Obter a "receita completa" de um produto através de análises químicas e raciocínio heurístico (baseado em experiência e regras práticas).</p>
+                    </div>
+
+                    <div class="formula-box">
+                        <h4>Componentes Típicos:</h4>
+                        <ul>
+                            <li><strong>Princípios ativos:</strong> Ingredientes funcionais principais</li>
+                            <li><strong>Excipientes:</strong> Componentes auxiliares (diluentes, ligantes)</li>
+                            <li><strong>Aditivos:</strong> Conservantes, corantes, aromatizantes</li>
+                            <li><strong>Impurezas:</strong> Traços não intencionais</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="visual-content">
+                    <canvas id="deformulationChart"></canvas>
+                    <p class="caption">Processo de deformulação: Do produto completo aos componentes individuais</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Metodologia Heurística -->
+        <section class="slide" id="slide3">
+            <h2>Reengenharia Heurística: A Abordagem</h2>
+            <div class="methodology-content">
+                <p class="intro-text">A abordagem heurística combina <strong>análise científica</strong> com <strong>conhecimento empírico</strong> para reconstruir formulações de forma iterativa.</p>
+
+                <div class="methodology-grid">
+                    <div class="method-phase">
+                        <div class="phase-header">
+                            <div class="phase-icon">🔍</div>
+                            <h3>Fase 1: Análise Exploratória</h3>
+                        </div>
+                        <div class="phase-content">
+                            <h4>Objetivo:</h4>
+                            <p>Caracterizar o produto e identificar componentes principais</p>
+                            
+                            <h4>Técnicas:</h4>
+                            <ul>
+                                <li><strong>Espectroscopia:</strong> FTIR, NIR, Raman → Grupos funcionais</li>
+                                <li><strong>Cromatografia:</strong> HPLC, GC → Separação e identificação</li>
+                                <li><strong>Espectrometria de massa:</strong> MS, MS/MS → Massa molecular</li>
+                                <li><strong>RMN:</strong> ¹H, ¹³C → Estrutura molecular</li>
+                                <li><strong>Análises físico-químicas:</strong> pH, densidade, viscosidade</li>
+                            </ul>
+
+                            <div class="phase-output">
+                                <strong>📊 Output:</strong> Lista preliminar de componentes detectados
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="method-phase">
+                        <div class="phase-header">
+                            <div class="phase-icon">🧩</div>
+                            <h3>Fase 2: Identificação</h3>
+                        </div>
+                        <div class="phase-content">
+                            <h4>Objetivo:</h4>
+                            <p>Confirmar identidade de cada componente</p>
+                            
+                            <h4>Estratégias:</h4>
+                            <ul>
+                                <li><strong>Bibliotecas espectrais:</strong> Comparar com padrões conhecidos</li>
+                                <li><strong>Análise de fragmentação:</strong> MS/MS para elucidação estrutural</li>
+                                <li><strong>Testes confirmatórios:</strong> Análises específicas direcionadas</li>
+                                <li><strong>Padrões de referência:</strong> Co-injeção com suspeitos</li>
+                            </ul>
+
+                            <div class="heuristic-box">
+                                <h5>🎯 Heurística Aplicada:</h5>
+                                <p>"Se o produto é um cosmético e detectamos ácido esteárico, provavelmente há também álcoois graxos (são usados juntos como emulsionantes)"</p>
+                            </div>
+
+                            <div class="phase-output">
+                                <strong>📊 Output:</strong> Componentes identificados com confiança
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="method-phase">
+                        <div class="phase-header">
+                            <div class="phase-icon">⚖️</div>
+                            <h3>Fase 3: Quantificação</h3>
+                        </div>
+                        <div class="phase-content">
+                            <h4>Objetivo:</h4>
+                            <p>Determinar concentração de cada componente</p>
+                            
+                            <h4>Métodos:</h4>
+                            <ul>
+                                <li><strong>Padrão externo:</strong> Curva de calibração com padrões</li>
+                                <li><strong>Padrão interno:</strong> Adicionar referência conhecida</li>
+                                <li><strong>Adição de padrão:</strong> Para matrizes complexas</li>
+                                <li><strong>Análise gravimétrica:</strong> Para componentes maiores</li>
+                                <li><strong>Balanço de massa:</strong> Fechar os 100%</li>
+                            </ul>
+
+                            <div class="heuristic-box">
+                                <h5>🎯 Heurística Aplicada:</h5>
+                                <p>"Componentes minoritários (<1%) são difíceis de quantificar com precisão. Priorize os majoritários (>5%) primeiro"</p>
+                            </div>
+
+                            <div class="phase-output">
+                                <strong>📊 Output:</strong> Composição quantitativa completa
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="method-phase">
+                        <div class="phase-header">
+                            <div class="phase-icon">🔄</div>
+                            <h3>Fase 4: Reconstrução</h3>
+                        </div>
+                        <div class="phase-content">
+                            <h4>Objetivo:</h4>
+                            <p>Reproduzir a formulação e validar</p>
+                            
+                            <h4>Processo:</h4>
+                            <ol>
+                                <li>Preparar formulação baseada nos dados obtidos</li>
+                                <li>Comparar produto reconstruído vs. original:
+                                    <ul>
+                                        <li>Propriedades físico-químicas</li>
+                                        <li>Perfil cromatográfico</li>
+                                        <li>Espectros</li>
+                                        <li>Performance funcional</li>
+                                    </ul>
+                                </li>
+                                <li>Ajustar iterativamente até convergir</li>
+                            </ol>
+
+                            <div class="heuristic-box">
+                                <h5>🎯 Heurística Aplicada:</h5>
+                                <p>"Se a reconstrução não funciona, provavelmente faltam componentes minoritários críticos ou a ordem de adição importa"</p>
+                            </div>
+
+                            <div class="phase-output">
+                                <strong>📊 Output:</strong> Formulação validada e reprodutível
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="methodology-cycle">
+                    <h3>🔄 Ciclo Iterativo:</h3>
+                    <p>A deformulação raramente é linear. Cada fase pode requerer retorno às anteriores conforme novos insights surgem.</p>
+                    <div class="cycle-diagram">
+                        <div class="cycle-step">Análise</div>
+                        <div class="cycle-arrow">→</div>
+                        <div class="cycle-step">Identificação</div>
+                        <div class="cycle-arrow">→</div>
+                        <div class="cycle-step">Quantificação</div>
+                        <div class="cycle-arrow">→</div>
+                        <div class="cycle-step">Reconstrução</div>
+                        <div class="cycle-arrow-back">⤶ Refinar</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Exemplo Prático 1 - Medicamento -->
+        <section class="slide" id="slide4">
+            <h2>Exemplo Prático 1: Deformulação de Comprimido</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <div class="scenario-box">
+                        <h3>💊 Cenário:</h3>
+                        <p><strong>Produto:</strong> Comprimido analgésico genérico</p>
+                        <p><strong>Objetivo:</strong> Identificar princípio ativo e excipientes para desenvolvimento de similar</p>
+                        <p><strong>Massa total:</strong> 500 mg/comprimido</p>
+                    </div>
+
+                    <div class="analysis-steps">
+                        <h4>📋 Passo a Passo:</h4>
+                        
+                        <div class="step-detail">
+                            <h5>1️⃣ Análise Exploratória</h5>
+                            <ul>
+                                <li><strong>FTIR:</strong> Bandas características de paracetamol + celulose</li>
+                                <li><strong>HPLC-UV:</strong> Pico principal em 4.2 min (λ=254nm)</li>
+                                <li><strong>Aspecto:</strong> Comprimido branco, circular, sem revestimento</li>
+                            </ul>
+                            <p class="insight">💡 <strong>Insight heurístico:</strong> Comprimidos sem revestimento geralmente usam celulose microcristalina como diluente</p>
+                        </div>
+
+                        <div class="step-detail">
+                            <h5>2️⃣ Identificação do Princípio Ativo</h5>
+                            <ul>
+                                <li><strong>HPLC-MS:</strong> m/z = 151 (M+H)+ → Paracetamol confirmado</li>
+                                <li><strong>Padrão de referência:</strong> Tempo de retenção idêntico</li>
+                                <li><strong>Espectro UV:</strong> Máximos em 249 nm → Confirma paracetamol</li>
+                            </ul>
+                        </div>
+
+                        <div class="step-detail">
+                            <h5>3️⃣ Identificação de Excipientes</h5>
+                            <ul>
+                                <li><strong>Teste de desintegração:</strong> <5 min → sugere desintegrante</li>
+                                <li><strong>Análise de cinzas:</strong> 0.3% → baixo teor de minerais</li>
+                                <li><strong>FTIR após extração:</strong> 
+                                    <ul>
+                                        <li>Celulose microcristalina (diluente)</li>
+                                        <li>Croscarmelose sódica (desintegrante)</li>
+                                        <li>Estearato de magnésio (lubrificante)</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <p class="insight">💡 <strong>Heurística:</strong> Essa combinação de excipientes é padrão em 80% dos comprimidos de liberação imediata</p>
+                        </div>
+
+                        <div class="step-detail">
+                            <h5>4️⃣ Quantificação</h5>
+                            <table class="mini-table">
+                                <thead>
+                                    <tr><th>Componente</th><th>Método</th><th>Quantidade</th><th>%</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Paracetamol</td><td>HPLC</td><td>500 mg</td><td>100%</td></tr>
+                                    <tr><td>Celulose MC</td><td>Gravimetria</td><td>180 mg</td><td>36%</td></tr>
+                                    <tr><td>Croscarmelose</td><td>Gravimetria</td><td>25 mg</td><td>5%</td></tr>
+                                    <tr><td>Estearato Mg</td><td>ICP-OES</td><td>5 mg</td><td>1%</td></tr>
+                                    <tr class="total-row"><td><strong>TOTAL</strong></td><td>-</td><td><strong>500 mg</strong></td><td><strong>100%</strong></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="step-detail">
+                            <h5>5️⃣ Reconstrução e Validação</h5>
+                            <ul>
+                                <li>Preparação por granulação úmida</li>
+                                <li>Compressão a 8 kN</li>
+                                <li><strong>Resultados:</strong>
+                                    <ul>
+                                        <li>✅ Dissolução: >85% em 30 min (igual ao original)</li>
+                                        <li>✅ Dureza: 60 N (vs. 62 N original)</li>
+                                        <li>✅ Desintegração: 3.5 min (vs. 3.2 min)</li>
+                                        <li>✅ Perfil HPLC: Idêntico</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <p class="success">✅ <strong>Deformulação bem-sucedida!</strong> Produto reconstruído equivalente ao original</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="visual-content">
+                    <canvas id="tabletChart"></canvas>
+                    <p class="caption">Composição do comprimido deformulado</p>
+                    
+                    <div class="comparison-box">
+                        <h4>📊 Comparação Original vs. Reconstruído:</h4>
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Exemplo Prático 2 - Cosmético -->
+        <section class="slide" id="slide5">
+            <h2>Exemplo Prático 2: Deformulação de Creme Cosmético</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <div class="scenario-box">
+                        <h3>💄 Cenário:</h3>
+                        <p><strong>Produto:</strong> Creme hidratante facial premium</p>
+                        <p><strong>Objetivo:</strong> Desenvolver produto similar mais acessível</p>
+                        <p><strong>Característica:</strong> Emulsão O/A (óleo em água)</p>
+                    </div>
+
+                    <div class="analysis-workflow">
+                        <h4>🔬 Fluxo Analítico:</h4>
+                        
+                        <div class="workflow-box">
+                            <h5>Fase Aquosa (identificada por extração)</h5>
+                            <ul>
+                                <li><strong>HPLC:</strong> Glicerina (15%), Propilenoglicol (3%)</li>
+                                <li><strong>Titulação:</strong> Ácido hialurônico (0.5%)</li>
+                                <li><strong>IC:</strong> Conservantes (Metilparabeno 0.2%, Propilparabeno 0.1%)</li>
+                                <li><strong>UV-Vis:</strong> Niacinamida (2%)</li>
+                            </ul>
+                            <p class="heuristic-note">🎯 Heurística: Glicerina + Propilenoglicol é combinação clássica em cosméticos (sinergismo umectante)</p>
+                        </div>
+
+                        <div class="workflow-box">
+                            <h5>Fase Oleosa (extração com hexano)</h5>
+                            <ul>
+                                <li><strong>GC-MS:</strong> 
+                                    <ul>
+                                        <li>Óleo de jojoba (8%)</li>
+                                        <li>Esqualano (4%)</li>
+                                        <li>Dimeticone (2%)</li>
+                                    </ul>
+                                </li>
+                                <li><strong>FTIR:</strong> Álcool cetílico (3%), Ácido esteárico (2%)</li>
+                            </ul>
+                            <p class="heuristic-note">🎯 Heurística: Álcool cetílico + Ácido esteárico = Sistema emulsionante não-iônico</p>
+                        </div>
+
+                        <div class="workflow-box">
+                            <h5>Componentes Minoritários</h5>
+                            <ul>
+                                <li><strong>UV-Vis:</strong> Vitamina E (Tocoferol, 0.5%)</li>
+                                <li><strong>HPLC:</strong> Extrato de camomila (1%)</li>
+                                <li><strong>Olfativo:</strong> Fragrância (~0.5%)</li>
+                            </ul>
+                        </div>
+
+                        <div class="challenge-box">
+                            <h4>🚧 Desafio Encontrado:</h4>
+                            <p><strong>Problema:</strong> Primeira reconstrução resultou em emulsão instável (separação após 48h)</p>
+                            
+                            <h5>Investigação Heurística:</h5>
+                            <ol>
+                                <li><strong>Hipótese 1:</strong> Ordem de adição incorreta
+                                    <ul>
+                                        <li>Testado: Adicionar fase oleosa à aquosa vs. inverso</li>
+                                        <li>Resultado: Não resolveu</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Hipótese 2:</strong> Falta co-emulsionante
+                                    <ul>
+                                        <li>Análise mais profunda: Encontrado Polisorbato 20 (0.5%)</li>
+                                        <li>Resultado: ✅ Emulsão estável!</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                            <p class="lesson">📚 <strong>Lição:</strong> Componentes minoritários podem ser críticos para funcionalidade</p>
+                        </div>
+                    </div>
+
+                    <div class="final-formulation">
+                        <h4>✅ Formulação Final Deformulada:</h4>
+                        <div class="formulation-table-container">
+                            <table class="formulation-table">
+                                <thead>
+                                    <tr>
+                                        <th>Componente</th>
+                                        <th>Função</th>
+                                        <th>%</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="section-header"><td colspan="3"><strong>Fase Aquosa (72%)</strong></td></tr>
+                                    <tr><td>Água deionizada</td><td>Veículo</td><td>q.s.p. 100%</td></tr>
+                                    <tr><td>Glicerina</td><td>Umectante</td><td>15%</td></tr>
+                                    <tr><td>Propilenoglicol</td><td>Umectante</td><td>3%</td></tr>
+                                    <tr><td>Niacinamida</td><td>Ativo</td><td>2%</td></tr>
+                                    <tr><td>Ácido hialurônico</td><td>Hidratante</td><td>0.5%</td></tr>
+                                    <tr><td>Conservantes</td><td>Antimicrobiano</td><td>0.3%</td></tr>
+                                    
+                                    <tr class="section-header"><td colspan="3"><strong>Fase Oleosa (19%)</strong></td></tr>
+                                    <tr><td>Óleo de jojoba</td><td>Emoliente</td><td>8%</td></tr>
+                                    <tr><td>Esqualano</td><td>Emoliente</td><td>4%</td></tr>
+                                    <tr><td>Álcool cetílico</td><td>Emulsionante</td><td>3%</td></tr>
+                                    <tr><td>Dimeticone</td><td>Sensorial</td><td>2%</td></tr>
+                                    <tr><td>Ácido esteárico</td><td>Emulsionante</td><td>2%</td></tr>
+                                    
+                                    <tr class="section-header"><td colspan="3"><strong>Aditivos (1.5%)</strong></td></tr>
+                                    <tr><td>Vitamina E</td><td>Antioxidante</td><td>0.5%</td></tr>
+                                    <tr><td>Polisorbato 20</td><td>Co-emulsionante</td><td>0.5%</td></tr>
+                                    <tr><td>Fragrância</td><td>Perfume</td><td>0.5%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="visual-content">
+                    <canvas id="cosmeticChart"></canvas>
+                    <p class="caption">Distribuição dos componentes do creme</p>
+                    
+                    <div class="validation-results">
+                        <h4>✅ Validação Final:</h4>
+                        <div class="validation-grid">
+                            <div class="validation-item">
+                                <div class="validation-icon">🔬</div>
+                                <strong>Análise química</strong>
+                                <p>98% de similaridade por FTIR</p>
+                            </div>
+                            <div class="validation-item">
+                                <div class="validation-icon">📏</div>
+                                <strong>Propriedades físicas</strong>
+                                <p>Viscosidade: 12,500 cP (original: 12,800)</p>
+                            </div>
+                            <div class="validation-item">
+                                <div class="validation-icon">⏱️</div>
+                                <strong>Estabilidade</strong>
+                                <p>Estável 6 meses (45°C)</p>
+                            </div>
+                            <div class="validation-item">
+                                <div class="validation-icon">👤</div>
+                                <strong>Sensorial</strong>
+                                <p>Painel não distinguiu do original</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cost-analysis">
+                        <h4>💰 Análise de Custo:</h4>
+                        <ul>
+                            <li>Produto original: R$ 8.50/100g</li>
+                            <li>Produto reconstruído: R$ 3.20/100g</li>
+                            <li><strong class="savings">💰 Economia: 62%</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Ferramentas e Técnicas -->
+        <section class="slide" id="slide6">
+            <h2>Arsenal de Ferramentas para Deformulação</h2>
+            <div class="tools-grid">
+                <div class="tool-category">
+                    <h3>🔬 Técnicas Espectroscópicas</h3>
+                    <div class="tool-cards">
+                        <div class="tool-card">
+                            <h4>FTIR (Infravermelho)</h4>
+                            <div class="tool-info">
+                                <p><strong>Aplicação:</strong> Identificação de grupos funcionais</p>
+                                <p><strong>Vantagens:</strong></p>
+                                <ul>
+                                    <li>Rápido (< 5 min)</li>
+                                    <li>Não destrutivo</li>
+                                    <li>Bibliotecas extensas</li>
+                                </ul>
+                                <p><strong>Limitações:</strong></p>
+                                <ul>
+                                    <li>Não quantifica bem</li>
+                                    <li>Misturas complexas são difíceis</li>
+                                </ul>
+                                <p class="use-case">💡 <strong>Melhor para:</strong> Triagem inicial, polímeros, excipientes</p>
+                            </div>
+                        </div>
+
+                        <div class="tool-card">
+                            <h4>RMN (Ressonância Magnética Nuclear)</h4>
+                            <div class="tool-info">
+                                <p><strong>Aplicação:</strong> Elucidação estrutural completa</p>
+                                <p><strong>Vantagens:</strong></p>
+                                <ul>
+                                    <li>Informação estrutural detalhada</li>
+                                    <li>Pode quantificar (qNMR)</li>
+                                    <li>Identifica isômeros</li>
+                                </ul>
+                                <p><strong>Limitações:</strong></p>
+                                <ul>
+                                    <li>Caro</li>
+                                    <li>Requer amostra pura/isolada</li>
+                                    <li>Baixa sensibilidade</li>
+                                </ul>
+                                <p class="use-case">💡 <strong>Melhor para:</strong> Confirmar estruturas de ativos desconhecidos</p>
+                            </div>
+                        </div>
+
+                        <div class="tool-card">
+                            <h4>NIR/Raman</h4>
+                            <div class="tool-info">
+                                <p><strong>Aplicação:</strong> Análise rápida, não invasiva</p>
+                                <p><strong>Vantagens:</strong></p>
+                                <ul>
+                                    <li>Portátil</li>
+                                    <li>Através de embalagem (NIR)</li>
+                                    <li>Mínima preparação</li>
+                                </ul>
+                                <p><strong>Limitações:</strong></p>
+                                <ul>
+                                    <li>Requer calibração</li>
+                                    <li>Menos específico que FTIR</li>
+                                </ul>
+                                <p class="use-case">💡 <strong>Melhor para:</strong> Controle de qualidade, triagem de lotes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-category">
+                    <h3>📊 Técnicas Cromatográficas</h3>
+                    <div class="tool-cards">
+                        <div class="tool-card">
+                            <h4>HPLC (Cromatografia Líquida)</h4>
+                            <div class="tool-info">
+                                <p><strong>Aplicação:</strong> Separação e quantificação de compostos não-voláteis
